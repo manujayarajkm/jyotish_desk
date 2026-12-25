@@ -1,0 +1,16 @@
+version: '3'
+
+info:
+  companyName: "JyotishDesk"
+  productName: "JyotishDesk"
+  productIdentifier: "com.jyotishdesk.app"
+  description: "100% offline Vedic Astrology (Horoscope) generator"
+  copyright: "© 2026 JyotishDesk"
+  comments: "Offline Vedic Astrology Desktop Application"
+  version: "1.0.0"
+
+windows:
+  icon: "build/windows/icon.ico"
+  nsis:
+    script: "build/windows/nsis/project.nsi"
+    webview2Bootstrapper: true

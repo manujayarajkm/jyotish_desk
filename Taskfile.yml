@@ -1,0 +1,44 @@
+version: '3'
+
+vars:
+  APP_NAME: JyotishDesk
+  APP_VERSION: 1.0.0
+  BIN_DIR: bin
+
+tasks:
+  build:frontend:
+    dir: frontend
+    cmds:
+      - npm run build
+
+  generate:bindings:
+    cmds:
+      - wails3 generate bindings
+
+  generate:syso:
+    cmds:
+      - wails3 generate syso -arch amd64 -icon build/windows/icon.ico -info build/windows/info.json -manifest build/windows/wails.exe.manifest -out rsrc_windows_amd64.syso
+
+  build:
+    deps:
+      - generate:bindings
+      - generate:syso
+      - build:frontend
+    env:
+      GOOS: windows
+      GOARCH: amd64
+      CGO_ENABLED: "0"
+    cmds:
+      - go build -ldflags="-s -w -H windowsgui" -o {{.BIN_DIR}}/{{.APP_NAME}}.exe .
+
+  windows:package:
+    desc: Build and package JyotishDesk NSIS installer for Windows amd64
+    deps:
+      - build
+    cmds:
+      - makensis build/windows/nsis/project.nsi
+
+  package:
+    desc: Package JyotishDesk NSIS installer for Windows amd64
+    cmds:
+      - task: windows:package

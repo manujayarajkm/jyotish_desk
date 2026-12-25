@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="indigoGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#1a1f45" />
+      <stop offset="68%" stop-color="#0f132e" />
+      <stop offset="100%" stop-color="#0b0e1f" />
+    </radialGradient>
+    <linearGradient id="antiqueGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8c766" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#b58d22" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded-square deep indigo background with subtle radial glow -->
+  <rect x="16" y="16" width="480" height="480" rx="104" ry="104" fill="url(#indigoGlow)" stroke="url(#antiqueGold)" stroke-width="14" />
+
+  <!-- Outer zodiac ring -->
+  <circle cx="256" cy="256" r="184" fill="none" stroke="url(#antiqueGold)" stroke-width="12" />
+
+  <!-- 8-point geometric Sri Yantra / Ashtadal mandala (two bold overlapping squares) -->
+  <rect x="136" y="136" width="240" height="240" fill="none" stroke="url(#antiqueGold)" stroke-width="14" stroke-linejoin="round" />
+  <rect x="136" y="136" width="240" height="240" transform="rotate(45 256 256)" fill="none" stroke="url(#antiqueGold)" stroke-width="14" stroke-linejoin="round" />
+
+  <!-- Inner sacred circle -->
+  <circle cx="256" cy="256" r="96" fill="#0b0e1f" stroke="url(#antiqueGold)" stroke-width="11" />
+
+  <!-- Crescent moon (Chandra) -->
+  <path d="M 282 192 A 64 64 0 1 0 282 320 A 48 48 0 1 1 282 192 Z" fill="url(#antiqueGold)" />
+
+  <!-- Centered sun dot (Surya Bindu) -->
+  <circle cx="272" cy="256" r="24" fill="#e8c766" />
+</svg>

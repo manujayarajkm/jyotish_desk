@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Core Spiritual Dark-Mode Palette */
+  --color-indigo-void: #0b0e1f;
+  --color-indigo-deep: #111633;
+  --color-indigo-surface: #171d42;
+  --color-indigo-muted: #242b57;
+
+  --color-gold-antique: #d4af37;
+  --color-gold-bright: #e8c766;
+  --color-gold-dim: #9a7d24;
+  --color-gold-glow: rgb(212 175 55 / 0.18);
+
+  /* Text & Ink Tokens */
+  --color-parchment: #f4efe6;
+  --color-ivory-muted: #b8b3c8;
+  --color-slate-astral: #7c82a3;
+
+  /* Glassmorphism & Borders */
+  --color-glass-bg: rgb(17 22 51 / 0.68);
+  --color-glass-bg-elevated: rgb(23 29 66 / 0.78);
+  --color-glass-border: rgb(212 175 55 / 0.22);
+  --color-glass-border-subtle: rgb(244 239 230 / 0.08);
+
+  /* Semantic / Graha & Chart Accents */
+  --color-benefic: #4ade80;
+  --color-malefic: #f87171;
+  --color-lagna: #d4af37;
+  --color-nakshatra: #818cf8;
+
+  /* Typography */
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", monospace;
+
+  /* Radii & Shadows */
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+  --shadow-glass: 0 12px 40px -12px rgb(3 5 15 / 0.75);
+  --shadow-gold-ring: 0 0 0 1px rgb(212 175 55 / 0.28), 0 0 24px -6px rgb(212 175 55 / 0.22);
+}
+
+:root {
+  color-scheme: dark;
+  background-color: var(--color-indigo-void);
+  color: var(--color-parchment);
+}
+
+@layer utilities {
+  .glass-card {
+    background-color: var(--color-glass-bg);
+    border: 1px solid var(--color-glass-border);
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(16px);
+  }
+
+  .glass-card-elevated {
+    background-color: var(--color-glass-bg-elevated);
+    border: 1px solid var(--color-glass-border);
+    box-shadow: var(--shadow-gold-ring);
+    backdrop-filter: blur(20px);
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    background-color: #fdf6e3;
+    color: #2a1810;
+  }
+}
